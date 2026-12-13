@@ -1,0 +1,5 @@
+{
+  "buildCommand": "node src/pipeline.mjs",
+  "outputDirectory": "public",
+  "framework": null
+}

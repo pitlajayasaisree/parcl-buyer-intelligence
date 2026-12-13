@@ -1,0 +1,8 @@
+segment,buyers,share_pct,avg_age,loan_rate,corporate_rate,investment_rate,avg_satisfaction,avg_properties,avg_investment,avg_price,avg_span_days
+Cash Home Buyers,497,24.85,55.02,0,0,0,3.091,3.67,1361834.69,374844.22,368.7
+Global Investors,379,18.95,53.75,0.4011,0,1,2.979,3.617,1283043.25,357704.04,369.2
+Short-Cycle Buyers,353,17.65,52.82,0.3824,0,0.3201,2.966,3.425,1238230.59,363304.1,6.3
+Financed Home Buyers,328,16.4,55.55,1,0,0,2.933,3.704,1301820.33,354938.11,369.2
+Value Buyers,291,14.55,56.82,0.2131,0,0.244,3.093,3.271,848345.87,260755.52,311.2
+Corporate Buyers,102,5.1,46.48,0.4216,1,0.3431,3.049,3.608,1240325.73,345480.71,280.1
+Portfolio Buyers,50,2.5,63.44,0.32,0.02,0.34,3.46,7.32,2403427.7,330551.39,364.5

@@ -1,0 +1,179 @@
+{
+  "generatedAt": "2026-12-13T07:19:21.450Z",
+  "clientCount": 2000,
+  "buyers": 2000,
+  "cleaning": {
+    "duplicateClients": 0,
+    "invalidAges": 0,
+    "unsoldIgnored": 2695
+  },
+  "k": 7,
+  "silhouette": 0.1493,
+  "adjustedRand": 0.0704,
+  "evaluation": [
+    {
+      "k": 2,
+      "inertia": 17644.1,
+      "silhouette": 0.1143
+    },
+    {
+      "k": 3,
+      "inertia": 15739.6,
+      "silhouette": 0.1324
+    },
+    {
+      "k": 4,
+      "inertia": 14301.3,
+      "silhouette": 0.1399
+    },
+    {
+      "k": 5,
+      "inertia": 13330.7,
+      "silhouette": 0.142
+    },
+    {
+      "k": 6,
+      "inertia": 12464.5,
+      "silhouette": 0.1275
+    },
+    {
+      "k": 7,
+      "inertia": 11487.6,
+      "silhouette": 0.1493
+    },
+    {
+      "k": 8,
+      "inertia": 11083.3,
+      "silhouette": 0.1487
+    }
+  ],
+  "segments": [
+    {
+      "id": 3,
+      "count": 497,
+      "avgAge": 55.02,
+      "loanRate": 0,
+      "corporateRate": 0,
+      "investmentRate": 0,
+      "avgSatisfaction": 3.091,
+      "avgProperties": 3.67,
+      "avgInvestment": 1361834.69,
+      "avgPrice": 374844.22,
+      "avgSpan": 368.7,
+      "avgArea": 1235,
+      "officeRatio": 0.1514,
+      "name": "Cash Home Buyers",
+      "share": 24.85,
+      "playbook": "Home purpose. No loan on any record."
+    },
+    {
+      "id": 4,
+      "count": 379,
+      "avgAge": 53.75,
+      "loanRate": 0.4011,
+      "corporateRate": 0,
+      "investmentRate": 1,
+      "avgSatisfaction": 2.979,
+      "avgProperties": 3.617,
+      "avgInvestment": 1283043.25,
+      "avgPrice": 357704.04,
+      "avgSpan": 369.2,
+      "avgArea": 1174.6,
+      "officeRatio": 0.1577,
+      "name": "Global Investors",
+      "share": 18.95,
+      "playbook": "Investment purpose on every record."
+    },
+    {
+      "id": 5,
+      "count": 353,
+      "avgAge": 52.82,
+      "loanRate": 0.3824,
+      "corporateRate": 0,
+      "investmentRate": 0.3201,
+      "avgSatisfaction": 2.966,
+      "avgProperties": 3.425,
+      "avgInvestment": 1238230.59,
+      "avgPrice": 363304.1,
+      "avgSpan": 6.3,
+      "avgArea": 1201.5,
+      "officeRatio": 0.1648,
+      "name": "Short-Cycle Buyers",
+      "share": 17.65,
+      "playbook": "First and last purchase are a few days apart."
+    },
+    {
+      "id": 2,
+      "count": 328,
+      "avgAge": 55.55,
+      "loanRate": 1,
+      "corporateRate": 0,
+      "investmentRate": 0,
+      "avgSatisfaction": 2.933,
+      "avgProperties": 3.704,
+      "avgInvestment": 1301820.33,
+      "avgPrice": 354938.11,
+      "avgSpan": 369.2,
+      "avgArea": 1170,
+      "officeRatio": 0.1542,
+      "name": "Financed Home Buyers",
+      "share": 16.4,
+      "playbook": "Home purpose. Loan on every record."
+    },
+    {
+      "id": 1,
+      "count": 291,
+      "avgAge": 56.82,
+      "loanRate": 0.2131,
+      "corporateRate": 0,
+      "investmentRate": 0.244,
+      "avgSatisfaction": 3.093,
+      "avgProperties": 3.271,
+      "avgInvestment": 848345.87,
+      "avgPrice": 260755.52,
+      "avgSpan": 311.2,
+      "avgArea": 881.7,
+      "officeRatio": 0.1095,
+      "name": "Value Buyers",
+      "share": 14.55,
+      "playbook": "Lowest average purchase price."
+    },
+    {
+      "id": 6,
+      "count": 102,
+      "avgAge": 46.48,
+      "loanRate": 0.4216,
+      "corporateRate": 1,
+      "investmentRate": 0.3431,
+      "avgSatisfaction": 3.049,
+      "avgProperties": 3.608,
+      "avgInvestment": 1240325.73,
+      "avgPrice": 345480.71,
+      "avgSpan": 280.1,
+      "avgArea": 1145.1,
+      "officeRatio": 0.1508,
+      "name": "Corporate Buyers",
+      "share": 5.1,
+      "playbook": "All company records. Unit count is close to individual buyers."
+    },
+    {
+      "id": 0,
+      "count": 50,
+      "avgAge": 63.44,
+      "loanRate": 0.32,
+      "corporateRate": 0.02,
+      "investmentRate": 0.34,
+      "avgSatisfaction": 3.46,
+      "avgProperties": 7.32,
+      "avgInvestment": 2403427.7,
+      "avgPrice": 330551.39,
+      "avgSpan": 364.5,
+      "avgArea": 1094.5,
+      "officeRatio": 0.1282,
+      "name": "Portfolio Buyers",
+      "share": 2.5,
+      "playbook": "Highest unit count and highest total spend."
+    }
+  ],
+  "runtimeSeconds": 0.6
+}

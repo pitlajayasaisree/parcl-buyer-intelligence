@@ -1,0 +1,9 @@
+{
+  "name": "parcl-buyer-intelligence",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "node src/pipeline.mjs",
+    "start": "node src/server.mjs"
+  }
+}
