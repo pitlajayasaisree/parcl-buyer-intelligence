@@ -1,4 +1,3 @@
-// Clean clients and listings, then fit K-Means.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -53,6 +52,7 @@ function parseCsv(text) {
 }
 
 function parseDate(value) {
+  // slash = month/day/year, hyphen = day-month-year
   if (!value) return null;
   if (value.includes("/")) {
     const [month, day, year] = value.split("/").map(Number);

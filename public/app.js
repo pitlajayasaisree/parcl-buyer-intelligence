@@ -660,7 +660,7 @@ function settingsPanel() {
     <form class="panel settings-form" id="settings-form">
       <header class="panel-head">
         <h3>Application</h3>
-        <p>Stored in this browser. Buyers, currency, and the model are unchanged.</p>
+        <p>Saved in this browser.</p>
       </header>
       <div class="form-grid">
         ${field("app-name", "Application name", `<input id="app-name" name="appName" required maxlength="40" value="${escapeHtml(state.appName)}" />`)}
@@ -670,7 +670,7 @@ function settingsPanel() {
         <button class="primary" type="submit">Save name</button>
         <button type="button" id="reset-name">Use Parcl</button>
       </div>
-      ${state.settingsSaved ? `<p class="quiet saved-note">Name updated. Header and browser tab use it now.</p>` : ""}
+      ${state.settingsSaved ? `<p class="quiet saved-note">Saved.</p>` : ""}
     </form>`;
 }
 

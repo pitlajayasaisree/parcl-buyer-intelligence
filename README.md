@@ -15,4 +15,4 @@ Open http://127.0.0.1:4173
 
 Data files: `data/raw/clients.csv` (2,000 clients), `data/raw/properties.csv` (10,000 listings).
 
-Vercel: import this repo, leave the framework empty, build command `node src/pipeline.mjs`, output directory `public`. A Vercel account is required. This demo is on GitHub Pages because no other host is connected.
+Vercel: framework none, build `node src/pipeline.mjs`, output directory `public`.
