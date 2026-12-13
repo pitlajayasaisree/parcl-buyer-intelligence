@@ -39,7 +39,7 @@ h1, h2, h3, p { margin: 0; }
 .settings-form { max-width: 640px; }
 .saved-note { margin-top: 14px; }
 
-.tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); }
 .tabs button {
   border: 0;
   background: transparent;
