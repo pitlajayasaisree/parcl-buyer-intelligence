@@ -252,14 +252,23 @@ tbody tr:hover { background: rgba(14, 107, 82, 0.04); }
   padding: 10px 12px;
 }
 .field input:focus, .field select:focus { outline: 2px solid rgba(14, 107, 82, 0.35); border-color: var(--green); }
-.form-actions { display: flex; gap: 8px; margin-top: 16px; }
-.primary, .form-actions button, .row-actions button {
+.form-actions { display: flex; gap: 8px; margin-top: 16px; align-items: center; }
+.form-actions button,
+.row-actions button {
   border: 1px solid var(--line);
   background: white;
+  color: var(--ink);
   border-radius: 999px;
-  padding: 8px 14px;
+  padding: 9px 16px;
 }
-.primary { background: var(--ink); color: #f7f4ee; border-color: var(--ink); }
+.form-actions .primary {
+  background: var(--ink);
+  color: #f7f4ee;
+  border-color: var(--ink);
+}
+.form-actions .primary:hover { background: #24382e; }
+.form-actions button:hover,
+.row-actions button:hover { border-color: var(--ink); }
 .score-card { position: sticky; top: 84px; }
 .placed { display: flex; align-items: center; gap: 8px; font-size: 22px; letter-spacing: -0.03em; margin-bottom: 8px; }
 .placed strong { font-weight: 650; }
