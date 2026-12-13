@@ -23,6 +23,9 @@ const state = {
   draft: null,
   currency: "USD",
   usdInr: 92.47,
+  appName: "Parcl",
+  appLine: "Buyers",
+  settingsSaved: false,
 };
 
 const PAGES = {
@@ -31,9 +34,44 @@ const PAGES = {
   geography: ["Geography", "Counts by country and region. Bar color is the segment."],
   insights: ["Insights", "Averages for each segment, then the buyer list."],
   add: ["Add buyer", "Enter the buyer fields. Segment comes from the saved model."],
+  settings: ["Settings", "Name shown in the header and the browser tab."],
 };
 
 const FX_KEY = "parcl-currency-v1";
+const SETTINGS_KEY = "parcl-settings-v1";
+const DEFAULT_APP = { name: "Parcl", line: "Buyers" };
+
+function cleanLabel(value) {
+  return String(value ?? "").replace(/\s+/g, " ").trim().slice(0, 40);
+}
+
+function readSettings() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
+    return {
+      name: cleanLabel(parsed.name) || DEFAULT_APP.name,
+      line: cleanLabel(parsed.line) || DEFAULT_APP.line,
+    };
+  } catch {
+    return { ...DEFAULT_APP };
+  }
+}
+
+function writeSettings(name, line) {
+  const next = {
+    name: cleanLabel(name) || DEFAULT_APP.name,
+    line: cleanLabel(line) || DEFAULT_APP.line,
+  };
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
+  state.appName = next.name;
+  state.appLine = next.line;
+  document.title = `${next.name} ${next.line}`.trim();
+}
+
+const savedSettings = readSettings();
+state.appName = savedSettings.name;
+state.appLine = savedSettings.line;
+document.title = `${state.appName} ${state.appLine}`.trim();
 state.currency = localStorage.getItem(FX_KEY) === "INR" ? "INR" : "USD";
 state.usdInr = Number(localStorage.getItem("parcl-usd-inr")) || 92.47;
 
@@ -617,6 +655,25 @@ function addBuyerPanel() {
     </section>`;
 }
 
+function settingsPanel() {
+  return `
+    <form class="panel settings-form" id="settings-form">
+      <header class="panel-head">
+        <h3>Application</h3>
+        <p>Stored in this browser. Buyers, currency, and the model are unchanged.</p>
+      </header>
+      <div class="form-grid">
+        ${field("app-name", "Application name", `<input id="app-name" name="appName" required maxlength="40" value="${escapeHtml(state.appName)}" />`)}
+        ${field("app-line", "Line under the name", `<input id="app-line" name="appLine" required maxlength="40" value="${escapeHtml(state.appLine)}" />`)}
+      </div>
+      <div class="form-actions">
+        <button class="primary" type="submit">Save name</button>
+        <button type="button" id="reset-name">Use Parcl</button>
+      </div>
+      ${state.settingsSaved ? `<p class="quiet saved-note">Name updated. Header and browser tab use it now.</p>` : ""}
+    </form>`;
+}
+
 function view(rows, segments) {
   if (state.tab === "add") return addBuyerPanel();
   if (state.tab === "behavior") {
@@ -668,14 +725,14 @@ function render() {
       <header class="bar">
         <div class="brand">
           <div>
-            <strong>Parcl</strong>
-            <em>Buyers</em>
+            <strong>${escapeHtml(state.appName)}</strong>
+            <em>${escapeHtml(state.appLine)}</em>
           </div>
         </div>
         <nav class="tabs" aria-label="Dashboard modules">
-          ${["overview", "behavior", "geography", "insights", "add"]
+          ${["overview", "behavior", "geography", "insights", "add", "settings"]
             .map((tab) => {
-              const label = { overview: "Overview", behavior: "Behavior", geography: "Geography", insights: "Insights", add: "Add buyer" }[tab];
+              const label = { overview: "Overview", behavior: "Behavior", geography: "Geography", insights: "Insights", add: "Add buyer", settings: "Settings" }[tab];
               return `<button type="button" data-tab="${tab}" aria-selected="${state.tab === tab}">${label}</button>`;
             })
             .join("")}
@@ -720,9 +777,9 @@ function render() {
               <p>${subtitle}</p>
             </div>
           </header>
-          ${activeChips()}
-          ${rows.length ? kpis(rows) : `<p class="empty">No buyers match these filters.</p>`}
-          ${rows.length ? view(rows, segments) : ""}
+          ${state.tab === "settings" ? "" : activeChips()}
+          ${state.tab === "settings" ? settingsPanel() : rows.length ? kpis(rows) : `<p class="empty">No buyers match these filters.</p>`}
+          ${state.tab === "settings" || !rows.length ? "" : view(rows, segments)}
         </main>
       </div>
     </div>`;
@@ -743,8 +800,22 @@ function render() {
   app.querySelectorAll("[data-tab]").forEach((button) => {
     button.addEventListener("click", () => {
       state.tab = button.dataset.tab;
+      if (state.tab !== "settings") state.settingsSaved = false;
       render();
     });
+  });
+  document.querySelector("#settings-form")?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = Object.fromEntries(new FormData(form).entries());
+    writeSettings(data.appName, data.appLine);
+    state.settingsSaved = true;
+    render();
+  });
+  document.querySelector("#reset-name")?.addEventListener("click", () => {
+    writeSettings(DEFAULT_APP.name, DEFAULT_APP.line);
+    state.settingsSaved = true;
+    render();
   });
   app.querySelectorAll("[data-filter]").forEach((button) => {
     button.addEventListener("click", () => {

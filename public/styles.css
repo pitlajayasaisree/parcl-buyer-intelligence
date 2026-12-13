@@ -32,9 +32,12 @@ h1, h2, h3, p { margin: 0; }
   color: #f4efe6;
 }
 
-.brand { display: flex; align-items: center; gap: 10px; min-width: 140px; }
-.brand strong { display: block; font-size: 16px; font-weight: 650; }
-.brand em { display: block; font-style: normal; color: #c9d4cc; font-size: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 140px; max-width: 240px; }
+.brand strong, .brand em { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.brand strong { font-size: 16px; font-weight: 650; }
+.brand em { font-style: normal; color: #c9d4cc; font-size: 12px; }
+.settings-form { max-width: 640px; }
+.saved-note { margin-top: 14px; }
 
 .tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); }
 .tabs button {
