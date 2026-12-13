@@ -2,7 +2,7 @@
 
 Buyer segments from the Parcl client and listing files.
 
-Live demo: https://devithororg-commits.github.io/parcl-buyer-intelligence/
+Live demo: https://pitlajayasaisree.github.io/parcl-buyer-intelligence/
 
 ```bash
 node src/pipeline.mjs
